@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroBridge - Understand Your Learning Growth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">🧠</span>
+                <span>NeuroBridge</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#" onclick="navigateTo('about')">About</a></li>
+                <li><a href="#" onclick="navigateTo('admin')">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- ====== HOME PAGE ====== -->
+        <section id="home" class="page active">
+            <div class="home-content">
+                <div class="home-header">
+                    <div class="logo-large">🧠</div>
+                    <h1 class="home-title">NeuroBridge</h1>
+                    <p class="home-subtitle">Understand how your learning evolves.</p>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="navigateTo('analysis')">
+                    Start Your Journey
+                </button>
+                <div class="home-features">
+                    <div class="feature-card">
+                        <span class="feature-icon">📊</span>
+                        <p>Track your growth</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌉</span>
+                        <p>Discover bridge skills</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🚀</span>
+                        <p>Accelerate learning</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PERSONAL ANALYSIS PAGE ====== -->
+        <section id="analysis" class="page">
+            <div class="form-container">
+                <h2>Personal Learning Analysis</h2>
+                <p class="form-subtitle">Help us understand your learning journey</p>
+                
+                <form id="analysisForm" class="analysis-form">
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="e.g., Alex Johnson"
+                            required
+                        >
+                    </div>
+
+                    <!-- Age Input -->
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input 
+                            type="number" 
+                            id="age" 
+                            name="age" 
+                            min="13" 
+                            max="120"
+                            placeholder="e.g., 25"
+                            required
+                        >
+                    </div>
+
+                    <!-- Gender Selection -->
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select your gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <!-- Number of Skills -->
+                    <div class="form-group">
+                        <label for="existingSkills">Number of Existing Skills *</label>
+                        <input 
+                            type="number" 
+                            id="existingSkills" 
+                            name="existingSkills" 
+                            min="0" 
+                            max="100"
+                            placeholder="e.g., 5"
+                            required
+                        >
+                    </div>
+
+                    <!-- Desired Skill -->
+                    <div class="form-group">
+                        <label for="desiredSkill">Desired Skill to Learn *</label>
+                        <input 
+                            type="text" 
+                            id="desiredSkill" 
+                            name="desiredSkill" 
+                            placeholder="e.g., Programming, Drawing, Video Editing"
+                            required
+                        >
+                    </div>
+
+                    <!-- Weekly Practice Frequency -->
+                    <div class="form-group">
+                        <label for="practiceFrequency">Weekly Practice Frequency (hours) *</label>
+                        <input 
+                            type="number" 
+                            id="practiceFrequency" 
+                            name="practiceFrequency" 
+                            min="0" 
+                            max="168"
+                            step="0.5"
+                            placeholder="e.g., 10"
+                            required
+                        >
+                    </div>
+
+                    <!-- Difficulty Level -->
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty Level (1-5) *</label>
+                        <div class="difficulty-selector">
+                            <input 
+                                type="range" 
+                                id="difficulty" 
+                                name="difficulty" 
+                                min="1" 
+                                max="5"
+                                value="3"
+                                onchange="updateDifficultyLabel(this.value)"
+                            >
+                            <div class="difficulty-labels">
+                                <span id="difficultyLabel" class="difficulty-value">Medium (3)</span>
+                            </div>
+                        </div>
+                        <div class="difficulty-info">
+                            <small>1 = Very Easy | 5 = Very Hard</small>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="navigateTo('home')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Analyze Growth
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ====== RESULTS PAGE ====== -->
+        <section id="results" class="page">
+            <div class="results-container">
+                <h2>Your Learning Growth Analysis</h2>
+                
+                <!-- Growth Score Display -->
+                <div class="growth-score-section">
+                    <div class="circular-progress-container">
+                        <svg class="circular-progress" viewBox="0 0 100 100">
+                            <!-- Background circle -->
+                            <circle cx="50" cy="50" r="45" class="progress-bg"></circle>
+                            <!-- Progress circle -->
+                            <circle cx="50" cy="50" r="45" class="progress-fill" id="progressCircle"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <div class="progress-percentage" id="growthPercentage">0%</div>
+                            <div class="progress-label">Growth Score</div>
+                        </div>
+                    </div>
+
+                    <!-- Growth Details -->
+                    <div class="growth-details">
+                        <div class="detail-card">
+                            <h4>Growth Stage</h4>
+                            <p class="stage-value" id="growthStage">Calculating...</p>
+                        </div>
+                        <div class="detail-card">
+                            <h4>Your Profile</h4>
+                            <p id="profileSummary" class="profile-text">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Growth Stage Description -->
+                <div class="stage-description" id="stageDescription">
+                    <h3>About Your Stage</h3>
+                    <p id="stageDescriptionText">Loading...</p>
+                </div>
+
+                <!-- Bridge Method Recommendation -->
+                <div class="recommendation-section">
+                    <h3>🌉 Your Bridge Method Path</h3>
+                    <p class="recommendation-intro">To accelerate your learning, we recommend this guided path:</p>
+                    <div class="bridge-path" id="bridgePath">
+                        <!-- Generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="results-actions">
+                    <button class="btn btn-secondary" onclick="navigateTo('home')">
+                        Back to Home
+                    </button>
+                    <button class="btn btn-primary" onclick="navigateTo('bridge')">
+                        Learn More About Bridge Method
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== BRIDGE METHOD PAGE ====== -->
+        <section id="bridge" class="page">
+            <div class="bridge-container">
+                <h2>The Bridge Method</h2>
+                <p class="bridge-intro">
+                    Instead of jumping directly to a difficult skill, the Bridge Method recommends learning 
+                    connected, foundational skills first. This creates a bridge that accelerates your progress.
+                </p>
+
+                <!-- Bridge Examples -->
+                <div class="bridge-examples">
+                    <!-- Programming Bridge -->
+                    <div class="bridge-card">
+                        <div class="bridge-icon">💻</div>
+                        <h3>Programming</h3>
+                        <div class="bridge-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Logic Games</h4>
+                                    <p>Develop problem-solving mindset</p>
+                                </div>
+                            </div>
+                            <div class="step-connector">→</div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Problem Solving</h4>
+                                    <p>Learn systematic approaches</p>
+                                </div>
+                            </div>
+                            <div class="step-connector">→</div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Programming</h4>
+                                    <p>Master your target skill</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Editing Bridge -->
+                    <div class="bridge-card">
+                        <div class="bridge-icon">🎬</div>
+                        <h3>Video Editing</h3>
+                        <div class="bridge-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Storytelling</h4>
+                                    <p>Understand narrative structure</p>
+                                </div>
+                            </div>
+                            <div class="step-connector">→</div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Visual Composition</h4>
+                                    <p>Learn visual aesthetics</p>
+                                </div>
+                            </div>
+                            <div class="step-connector">→</div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Video Editing</h4>
+                                    <p>Combine skills seamlessly</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drawing Bridge -->
+                    <div class="bridge-card">
+                        <div class="bridge-icon">🎨</div>
+                        <h3>Drawing</h3>
+                        <div class="bridge-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Observation</h4>
+                                    <p>Develop keen perception</p>
+                                </div>
+                            </div>
+                            <div class="step-connector">→</div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Basic Sketching</h4>
+                                    <p>Master fundamental techniques</p>
+                                </div>
+                            </div>
+                            <div class="step-connector">→</div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Drawing</h4>
+                                    <p>Create with confidence</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benefits Section -->
+                <div class="bridge-benefits">
+                    <h3>Why the Bridge Method Works</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🎯</div>
+                            <h4>Clear Path</h4>
+                            <p>Know exactly what to learn next</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">⚡</div>
+                            <h4>Faster Progress</h4>
+                            <p>Build momentum with easier skills first</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">💪</div>
+                            <h4>Stronger Foundation</h4>
+                            <p>Master fundamentals before advanced topics</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">😊</div>
+                            <h4>More Enjoyable</h4>
+                            <p>Experience success at every step</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="bridge-actions">
+                    <button class="btn btn-primary" onclick="navigateTo('home')">
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== ABOUT PAGE ====== -->
+        <section id="about" class="page">
+            <div class="about-container">
+                <h2>About NeuroBridge</h2>
+
+                <div class="about-content">
+                    <!-- What is NeuroBridge -->
+                    <div class="about-section">
+                        <h3>🌉 What is NeuroBridge?</h3>
+                        <p>
+                            NeuroBridge is a learning-growth project designed to help you understand and accelerate 
+                            your personal development through a simplified cognitive development model. It tracks your 
+                            learning behavior and provides personalized recommendations using the Bridge Method.
+                        </p>
+                    </div>
+
+                    <!-- What It's Not -->
+                    <div class="about-section">
+                        <h3>⚠️ What NeuroBridge Is NOT</h3>
+                        <ul class="about-list">
+                            <li>An IQ test - We do NOT measure intelligence</li>
+                            <li>A brain activity measurement tool - We do NOT measure neural activity</li>
+                            <li>A medical diagnosis tool - Consult professionals for medical advice</li>
+                            <li>A replacement for formal education - Use as a supplementary learning tool</li>
+                        </ul>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="about-section">
+                        <h3>✨ Key Features</h3>
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <h4>📊 Growth Tracking</h4>
+                                <p>Monitor your learning progress with personalized metrics</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>🌉 Bridge Method</h4>
+                                <p>Learn foundational skills first to accelerate mastery</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>🎯 Personalized Recommendations</h4>
+                                <p>Get tailored learning paths based on your profile</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>📈 Self-Development</h4>
+                                <p>Understand your learning patterns and optimize growth</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- How It Works -->
+                    <div class="about-section">
+                        <h3>🔧 How It Works</h3>
+                        <ol class="about-list">
+                            <li>Fill out your personal learning profile</li>
+                            <li>Our algorithm calculates your Growth Score</li>
+                            <li>Receive your current learning stage assessment</li>
+                            <li>Get personalized bridge skill recommendations</li>
+                            <li>Follow your optimized learning path</li>
+                        </ol>
+                    </div>
+
+                    <!-- Methodology -->
+                    <div class="about-section">
+                        <h3>📚 Our Methodology</h3>
+                        <p>
+                            NeuroBridge uses a simplified cognitive development model that considers:
+                        </p>
+                        <ul class="about-list">
+                            <li><strong>Existing Skills:</strong> Your current knowledge base</li>
+                            <li><strong>Practice Frequency:</strong> Time investment in learning</li>
+                            <li><strong>Task Difficulty:</strong> Complexity of your goal</li>
+                            <li><strong>Learning Stage:</strong> Your current development phase</li>
+                        </ul>
+                    </div>
+
+                    <!-- Growth Formula -->
+                    <div class="about-section about-formula">
+                        <h3>📐 Growth Score Formula</h3>
+                        <div class="formula-box">
+                            <p><strong>Growth Score = (Skills × Difficulty × Practice Frequency) ÷ Time</strong></p>
+                            <p class="formula-note">
+                                This simplified formula helps visualize learning progression. Higher scores indicate faster growth rates.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Disclaimer -->
+                    <div class="about-section about-disclaimer">
+                        <h3>⚖️ Disclaimer</h3>
+                        <p>
+                            NeuroBridge is a self-development and learning-growth tool created for educational purposes. 
+                            It provides insights based on self-reported data and should not be used as a substitute for 
+                            professional psychological or educational assessment. Always consult with relevant professionals 
+                            for personalized guidance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div class="about-actions">
+                    <button class="btn btn-primary" onclick="navigateTo('home')">
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== ADMIN DASHBOARD ====== -->
+        <section id="admin" class="page">
+            <div class="admin-container">
+                <h2>Admin Dashboard</h2>
+                <p class="admin-subtitle">User Statistics and Analytics</p>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-content">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">👨</div>
+                        <div class="metric-content">
+                            <h3 id="maleUsers">0</h3>
+                            <p>Male Users</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">👩</div>
+                        <div class="metric-content">
+                            <h3 id="femaleUsers">0</h3>
+                            <p>Female Users</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-content">
+                            <h3 id="avgGrowthScore">0</h3>
+                            <p>Avg Growth Score</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <!-- Gender Distribution -->
+                    <div class="chart-container">
+                        <h3>Gender Distribution</h3>
+                        <canvas id="genderChart" width="300" height="300"></canvas>
+                    </div>
+
+                    <!-- Growth Score Distribution -->
+                    <div class="chart-container">
+                        <h3>Growth Stage Distribution</h3>
+                        <canvas id="stageChart" width="300" height="300"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Skills -->
+                <div class="top-skills-section">
+                    <h3>Most Selected Skills</h3>
+                    <div class="skills-list" id="topSkillsList">
+                        <p class="no-data">No data available yet</p>
+                    </div>
+                </div>
+
+                <!-- User Age Distribution -->
+                <div class="age-distribution">
+                    <h3>User Age Distribution</h3>
+                    <canvas id="ageChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Action Button -->
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        📥 Export Data
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        🗑️ Clear All Data
+                    </button>
+                </div>
+
+                <!-- Back Button -->
+                <div class="admin-back">
+                    <button class="btn btn-primary" onclick="navigateTo('home')">
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 NeuroBridge. All rights reserved. | Learning Growth Through the Bridge Method</p>
+    </footer>
+
+    <!-- Script Files -->
+    <script src="script.js"></script>
+</body>
+</html>
